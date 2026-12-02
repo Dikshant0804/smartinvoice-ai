@@ -1,0 +1,74 @@
+[
+  {
+    "id": "happy-path",
+    "order": 1,
+    "file": "01_northwind_INV-2026-0412.pdf",
+    "title": "Clean invoice, exact PO match",
+    "scenario": "Happy path",
+    "expected": "APPROVED",
+    "description": "Digital PDF from an approved vendor. Explicit PO, line items reconcile, tax is correct, amount exactly consumes PO-4501."
+  },
+  {
+    "id": "duplicate",
+    "order": 2,
+    "file": "02_northwind_reminder_copy.pdf",
+    "title": "Duplicate - re-sent as a payment reminder",
+    "scenario": "Edge case 1 \u00b7 Duplicate",
+    "expected": "REJECTED",
+    "description": "The same invoice re-sent a week later by the vendor's collections system: different layout, different file (hash differs) and the number printed without the 'INV-' prefix. Run it after the happy path."
+  },
+  {
+    "id": "missing-fields",
+    "order": 3,
+    "file": "03_bluepeak_missing_fields.pdf",
+    "title": "Missing invoice number and date",
+    "scenario": "Edge case 2 \u00b7 Missing information",
+    "expected": "NEEDS_REVIEW",
+    "description": "Freight bill with no invoice number and no issue date - only a service period. The process must not invent values: it holds the invoice and drafts a request to the vendor."
+  },
+  {
+    "id": "amount-mismatch",
+    "order": 4,
+    "file": "04_crestline_over_po.pdf",
+    "title": "Amount exceeds PO beyond tolerance",
+    "scenario": "Edge case 3 \u00b7 Amount mismatch",
+    "expected": "NEEDS_REVIEW",
+    "description": "PO-4503 was raised for 40 seats at $200. The vendor billed $212/seat plus an un-ordered support add-on: +$960 (12%) over the PO, far outside the 2% / $250 tolerance."
+  },
+  {
+    "id": "scanned",
+    "order": 5,
+    "file": "05_harbor_scanned.pdf",
+    "title": "Scanned paper invoice (image only)",
+    "scenario": "Edge case 4 \u00b7 Scanned invoice",
+    "expected": "APPROVED",
+    "description": "A photocopied invoice: no text layer, slightly rotated, noisy. Routed through OCR. The PO is written as a bare number ('4504'), which the matcher normalises."
+  },
+  {
+    "id": "split-1",
+    "order": 6,
+    "file": "06_ironclad_partial_1of2.pdf",
+    "title": "Split PO - shipment 1 of 2",
+    "scenario": "Bonus \u00b7 Split billing (part 1)",
+    "expected": "APPROVED",
+    "description": "The vendor bills PO-4505 ($20,000) in two shipments. Part 1 ($12,000) is a valid partial invoice: approved, $8,000 stays open on the PO."
+  },
+  {
+    "id": "split-2",
+    "order": 7,
+    "file": "07_ironclad_partial_2of2.pdf",
+    "title": "Split PO - shipment 2 of 2 over-bills",
+    "scenario": "Bonus \u00b7 Split billing (part 2)",
+    "expected": "NEEDS_REVIEW",
+    "description": "Part 2 ($9,500) looks fine on its own (< $20,000 PO) but together with part 1 the vendor has billed $21,500. Only cumulative PO tracking catches this. Run after part 1."
+  },
+  {
+    "id": "fraud",
+    "order": 8,
+    "file": "08_quickship_wrong_po.pdf",
+    "title": "Blocked vendor citing another vendor's PO",
+    "scenario": "Bonus \u00b7 Fraud signal",
+    "expected": "REJECTED",
+    "description": "A blocked vendor submits an invoice quoting PO-4502, which belongs to BluePeak Logistics. Two blocking controls fire: vendor status and PO ownership."
+  }
+]

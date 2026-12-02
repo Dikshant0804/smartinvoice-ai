@@ -1,0 +1,7 @@
+vendor_id,vendor_name,aliases,tax_id,status,payment_terms,email
+V-1001,Northwind Office Supplies Inc.,Northwind Office Supplies|Northwind Supplies,84-1234567,approved,Net 30,billing@northwind-supplies.example
+V-1002,BluePeak Logistics LLC,BluePeak Logistics|Blue Peak Logistics,27-7654321,approved,Net 45,ar@bluepeak.example
+V-1003,Crestline Software Solutions,Crestline Software|Crestline Software Solutions Ltd,61-2468024,approved,Net 30,accounts@crestline.example
+V-1004,Harbor Facility Services,Harbor Facilities|Harbor Facility Svcs,39-1357913,approved,Net 15,invoices@harborfs.example
+V-1005,Ironclad Industrial Parts Co.,Ironclad Industrial|Ironclad Industrial Parts,52-9081726,approved,Net 60,ar@ironclad.example
+V-1006,Quickship Couriers,Quick Ship Couriers|QuickShip,11-0000001,blocked,Net 30,pay@quickship.example

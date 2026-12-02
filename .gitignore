@@ -1,0 +1,13 @@
+# dependencies / builds
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+# runtime data (demo history + uploaded invoices)
+backend/data/store.json
+backend/data/store.tmp
+backend/data/uploads/
+# secrets
+.env
+backend/.env

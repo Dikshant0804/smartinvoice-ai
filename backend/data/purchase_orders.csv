@@ -1,0 +1,8 @@
+po_number,vendor_id,vendor_name,description,po_amount,currency,status,issued_date,buyer
+PO-4501,V-1001,Northwind Office Supplies Inc.,Q4 office supplies replenishment,4250.00,USD,open,2026-10-28,R. Mehta
+PO-4502,V-1002,BluePeak Logistics LLC,Inbound freight - November,6800.00,USD,open,2026-11-01,S. Lee
+PO-4503,V-1003,Crestline Software Solutions,Annual design-suite licenses (40 seats @ 200.00),8000.00,USD,open,2026-11-05,A. Gomez
+PO-4504,V-1004,Harbor Facility Services,HVAC and facility maintenance - November,3150.00,USD,open,2026-11-03,R. Mehta
+PO-4505,V-1005,Ironclad Industrial Parts Co.,Machined components - phased delivery,20000.00,USD,open,2026-10-15,J. Park
+PO-4506,V-1001,Northwind Office Supplies Inc.,Breakroom furniture,1980.00,USD,open,2026-11-12,R. Mehta
+PO-4499,V-1003,Crestline Software Solutions,Onboarding services (completed),2500.00,USD,closed,2026-08-20,A. Gomez
