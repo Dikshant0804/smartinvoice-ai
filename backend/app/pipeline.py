@@ -161,7 +161,8 @@ def execute(store, run_id: str) -> None:
                 lines = sum(p.ocr_lines for p in doc_text.pages)
                 st["summary"] = f"OCR read {lines} text regions on {len(needs_ocr)} page(s) · mean confidence {ocr_conf:.0%}"
                 st["details"] = {"engine": "RapidOCR (PaddleOCR PP-OCR models, ONNX Runtime)",
-                                 "mean_confidence": ocr_conf, "text_regions": lines, "dpi": extraction.OCR_DPI}
+                                 "mean_confidence": ocr_conf, "text_regions": lines,
+                                 "dpi": extraction.ocr_dpi(doc[needs_ocr[0] - 1])}
                 if ocr_conf < config.MIN_OCR_CONFIDENCE:
                     rec.add_checks([make_check("ocr_confidence", "ocr", "OCR confidence acceptable", "warn",
                                                f"Mean OCR confidence {ocr_conf:.0%} is below {config.MIN_OCR_CONFIDENCE:.0%}; "

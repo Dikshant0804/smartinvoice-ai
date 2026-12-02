@@ -16,5 +16,7 @@ services:
         value: gemini-flash-latest
       - key: OCR_THREADS         # one thread is fastest inside a CPU-limited container
         value: "1"
+      - key: OCR_MAX_SIDE        # caps OCR memory at ~350 MB so it fits the 512 MB free instance
+        value: "1320"
       - key: STAGE_DELAY
         value: "0.45"

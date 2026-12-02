@@ -128,21 +128,33 @@ def _get_ocr():
         return _ocr_engine
 
 
-def render_page_png(page: fitz.Page, dpi: int = OCR_DPI) -> bytes:
-    return page.get_pixmap(dpi=dpi).tobytes("png")
+def ocr_dpi(page: fitz.Page) -> int:
+    """Resolution for rendering a page, capped by OCR_MAX_SIDE pixels on the longest side.
+
+    OCR memory grows with image area (a Letter page at 200 DPI peaks at ~610 MB, at 120 DPI at
+    ~350 MB), so the cap keeps memory bounded on small cloud instances and for huge photo pages.
+    """
+    from . import config
+
+    longest_in = max(page.rect.width, page.rect.height) / 72
+    return max(10, min(OCR_DPI, int(config.OCR_MAX_SIDE / longest_in)))
+
+
+def render_page_png(page: fitz.Page, dpi: int | None = None) -> bytes:
+    return page.get_pixmap(dpi=min(dpi or OCR_DPI, ocr_dpi(page))).tobytes("png")
 
 
 def ocr_page(page: fitz.Page) -> tuple[str, float, int]:
     """OCR one page. Returns (text, mean confidence, number of text boxes)."""
     import numpy as np
-    from PIL import Image
 
-    pix = page.get_pixmap(dpi=OCR_DPI)
-    img = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
-    arr = np.array(img)
+    pix = page.get_pixmap(dpi=ocr_dpi(page), colorspace=fitz.csRGB, alpha=False)
+    arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.h, pix.w, 3).copy()
+    del pix
     engine = _get_ocr()
     with _ocr_lock:  # the ONNX session is not guaranteed thread-safe
         result, _ = engine(arr)
+    del arr
     if not result:
         return "", 0.0, 0
     items, scores = [], []

@@ -40,6 +40,10 @@ MIN_OCR_CONFIDENCE = float(os.getenv("MIN_OCR_CONFIDENCE", "0.80"))
 # Threads for ONNX Runtime. -1 = all cores (fastest on a laptop). In a CPU-limited container
 # (e.g. Render) use 1: extra threads only compete for the same small CPU quota.
 OCR_THREADS = int(os.getenv("OCR_THREADS", "-1"))
+# Longest side (pixels) a page is rendered at for OCR. Memory scales with image area:
+# 2200 px (~200 DPI Letter) peaks ~610 MB; 1320 px (~120 DPI) ~350 MB with full accuracy on the
+# samples. Use 1320 on a 512 MB instance.
+OCR_MAX_SIDE = int(os.getenv("OCR_MAX_SIDE", "2200"))
 
 # --- Demo pacing ----------------------------------------------------------------
 # Small pause per stage so a human can follow the live run view. Set to 0 for max speed.
