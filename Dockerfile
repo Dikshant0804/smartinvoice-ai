@@ -8,6 +8,8 @@ RUN npm run build
 
 FROM python:3.12-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONWARNINGS=ignore
+# Safe defaults for small cloud instances (512 MB, fractional CPU); override via env vars.
+ENV OCR_THREADS=1 OCR_MAX_SIDE=1320
 # OpenCV / ONNX Runtime (used by the OCR engine) need these shared libraries
 RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 \
     && rm -rf /var/lib/apt/lists/*

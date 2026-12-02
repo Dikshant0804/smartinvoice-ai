@@ -51,6 +51,7 @@ def health():
     return {"ok": True, "store": store.kind, "gemini": structuring.gemini_available(),
             "gemini_model": config.GEMINI_MODEL if structuring.gemini_available() else None,
             "ocr": extraction.ocr_available(), "stage_delay": config.STAGE_DELAY,
+            "ocr_threads": config.OCR_THREADS, "ocr_max_side": config.OCR_MAX_SIDE,
             "tolerance": {"pct": config.TOLERANCE_PCT, "abs": config.TOLERANCE_ABS}}
 
 
